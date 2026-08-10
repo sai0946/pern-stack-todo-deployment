@@ -2,11 +2,9 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_USER = 'saighaware01'
         BACKEND_IMAGE  = 'saighaware01/pern-backend'
         FRONTEND_IMAGE = 'saighaware01/pern-frontend'
         K3S_HOST = '100.62.161.59'
-        K3S_USER = 'ubuntu'
     }
 
     stages {
@@ -15,9 +13,9 @@ pipeline {
             steps {
                 sh '''
                     docker build \
-                    -t ${BACKEND_IMAGE}:${BUILD_NUMBER} \
-                    -t ${BACKEND_IMAGE}:latest \
-                    .
+                        -t ${BACKEND_IMAGE}:${BUILD_NUMBER} \
+                        -t ${BACKEND_IMAGE}:latest \
+                        .
                 '''
             }
         }
@@ -26,9 +24,9 @@ pipeline {
             steps {
                 sh '''
                     docker build \
-                    -t ${FRONTEND_IMAGE}:${BUILD_NUMBER} \
-                    -t ${FRONTEND_IMAGE}:latest \
-                    ./client
+                        -t ${FRONTEND_IMAGE}:${BUILD_NUMBER} \
+                        -t ${FRONTEND_IMAGE}:latest \
+                        ./client
                 '''
             }
         }
@@ -44,53 +42,70 @@ pipeline {
                 ]) {
                     sh '''
                         echo "$DOCKER_PASSWORD" | docker login \
-                        -u "$DOCKER_USER" \
-                        --password-stdin
+                            -u "$DOCKER_USER" \
+                            --password-stdin
                     '''
                 }
             }
         }
 
-        stage('Push Backend') {
+        stage('Push Images') {
             steps {
                 sh '''
                     docker push ${BACKEND_IMAGE}:${BUILD_NUMBER}
                     docker push ${BACKEND_IMAGE}:latest
-                '''
-            }
-        }
 
-        stage('Push Frontend') {
-            steps {
-                sh '''
                     docker push ${FRONTEND_IMAGE}:${BUILD_NUMBER}
                     docker push ${FRONTEND_IMAGE}:latest
                 '''
             }
         }
 
-stage('Deploy to K3s') {
+        stage('Deploy to K3s') {
             steps {
-                sshagent(['k3s-ssh']) {
+                withCredentials([
+                    sshUserPrivateKey(
+                        credentialsId: 'k3s-ssh',
+                        keyFileVariable: 'SSH_KEY',
+                        usernameVariable: 'SSH_USER'
+                    )
+                ]) {
                     sh '''
+                        chmod 600 "$SSH_KEY"
+
                         ssh -o StrictHostKeyChecking=no \
-                            ${K3S_USER}@${K3S_HOST} "
+                            -i "$SSH_KEY" \
+                            "$SSH_USER@${K3S_HOST}" "
                             
+                            echo 'Updating backend...'
+
                             kubectl set image deployment/backend \
                                 backend=${BACKEND_IMAGE}:${BUILD_NUMBER} \
                                 -n pern-app
+
+                            echo 'Updating frontend...'
 
                             kubectl set image deployment/frontend \
                                 frontend=${FRONTEND_IMAGE}:${BUILD_NUMBER} \
                                 -n pern-app
 
+                            echo 'Waiting for backend rollout...'
+
                             kubectl rollout status deployment/backend \
-                                -n pern-app --timeout=180s
+                                -n pern-app \
+                                --timeout=180s
+
+                            echo 'Waiting for frontend rollout...'
 
                             kubectl rollout status deployment/frontend \
-                                -n pern-app --timeout=180s
+                                -n pern-app \
+                                --timeout=180s
+
+                            echo 'Current pods:'
 
                             kubectl get pods -n pern-app
+
+                            echo 'Deployment completed successfully!'
                         "
                     '''
                 }
@@ -99,16 +114,22 @@ stage('Deploy to K3s') {
     }
 
     post {
+
         always {
             sh 'docker logout || true'
         }
 
         success {
-            echo 'Deployment ${BUILD_NUMBER} completed successfully!'
+            echo " CI/CD PIPELINE SUCCESSFUL"
+            echo " Build: ${BUILD_NUMBER}"
+            echo " Backend: ${BACKEND_IMAGE}:${BUILD_NUMBER}"
+            echo " Frontend: ${FRONTEND_IMAGE}:${BUILD_NUMBER}"
+            echo " K3s deployment completed"
         }
 
         failure {
-            echo 'Pipeline failed.'
+            echo " PIPELINE FAILED"
+            
         }
     }
 }
