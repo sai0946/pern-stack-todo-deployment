@@ -5,6 +5,8 @@ pipeline {
         DOCKERHUB_USER = 'saighaware01'
         BACKEND_IMAGE  = 'saighaware01/pern-backend'
         FRONTEND_IMAGE = 'saighaware01/pern-frontend'
+        K3S_HOST = '100.62.161.59'
+        K3S_USER = 'ubuntu'
     }
 
     stages {
@@ -66,6 +68,34 @@ pipeline {
                 '''
             }
         }
+
+stage('Deploy to K3s') {
+            steps {
+                sshagent(['k3s-ssh']) {
+                    sh '''
+                        ssh -o StrictHostKeyChecking=no \
+                            ${K3S_USER}@${K3S_HOST} "
+                            
+                            kubectl set image deployment/backend \
+                                backend=${BACKEND_IMAGE}:${BUILD_NUMBER} \
+                                -n pern-app
+
+                            kubectl set image deployment/frontend \
+                                frontend=${FRONTEND_IMAGE}:${BUILD_NUMBER} \
+                                -n pern-app
+
+                            kubectl rollout status deployment/backend \
+                                -n pern-app --timeout=180s
+
+                            kubectl rollout status deployment/frontend \
+                                -n pern-app --timeout=180s
+
+                            kubectl get pods -n pern-app
+                        "
+                    '''
+                }
+            }
+        }
     }
 
     post {
@@ -74,8 +104,7 @@ pipeline {
         }
 
         success {
-            echo 'CI pipeline completed successfully!'
-            echo 'Docker images have been pushed to Docker Hub.'
+            echo 'Deployment ${BUILD_NUMBER} completed successfully!'
         }
 
         failure {
