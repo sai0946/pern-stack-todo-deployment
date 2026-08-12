@@ -12,38 +12,38 @@ The project covers local testing, Docker containerization, Docker Hub image mana
 
 ```text
 Developer
-   │
-   ▼
+   │
+   ▼
 GitHub Repository
-   │
-   │ Push Event
-   ▼
+   │
+   │ Push Event
+   ▼
 GitHub Webhook
-   │
-   ▼
+   │
+   ▼
 Jenkins Server
 3.225.152.54
-   │
-   ├── Pull Source Code
-   ├── Build Backend Image
-   ├── Build Frontend Image
-   ├── Push Images to Docker Hub
-   │
-   └──────────── SSH Deployment ────────────┐
-                                            ▼
-                                    K3s Kubernetes Server
-                                      100.62.161.59
-                                            │
-                         ┌──────────────────┼──────────────────┐
-                         ▼                  ▼                  ▼
-                    Frontend            Backend           Kubernetes
-                   Deployment          Deployment         Networking
-                                            │
-                                            ▼
-                                      PostgreSQL / RDS
-                                            │
-                                            ▼
-                              Prometheus + Grafana Monitoring
+   │
+   ├── Pull Source Code
+   ├── Build Backend Image
+   ├── Build Frontend Image
+   ├── Push Images to Docker Hub
+   │
+   └──────────── SSH Deployment ────────────┐
+                                            ▼
+                                    K3s Kubernetes Server
+                                      100.62.161.59
+                                            │
+                         ┌──────────────────┼──────────────────┐
+                         ▼                  ▼                  ▼
+                    Frontend            Backend           Kubernetes
+                   Deployment          Deployment         Networking
+                                            │
+                                            ▼
+                                      PostgreSQL / RDS
+                                            │
+                                            ▼
+                              Prometheus + Grafana Monitoring
 ```
 
 ---
@@ -83,22 +83,22 @@ Jenkins Server
 The backend application was containerized using Docker. The Docker image was built and tested before moving to the cloud deployment phase.
 
 **Backend Docker Build**
-![Backend Docker Build](./screenshots/01-docker-backend-build.png)
+![Backend Docker Build](./screenshots/01-docker-backend-build.jpeg)
 
 **Successful Backend Docker Build**
-![Successful Backend Docker Build](./screenshots/02-docker-backend-build-success.png)
+![Successful Backend Docker Build](./screenshots/02-docker-backend-build-success.jpeg)
 
 **Docker Image Push**
 
 The Docker image was pushed to Docker Hub so that it could later be pulled by the Kubernetes cluster.
 
-![Docker Image Push](./screenshots/03-docker-image-push.png)
+![Docker Image Push](./screenshots/03-docker-image-push.jpeg)
 
 ### 2️⃣ Local API Testing
 
 Before deploying the application to the cloud, the API was tested locally to verify that the backend application was working correctly.
 
-![Local API Testing](./screenshots/04-local-api-testing.png)
+![Local API Testing](./screenshots/04-local-api-testing.jpeg)
 
 ### 3️⃣ Infrastructure as Code with Terraform
 
@@ -114,25 +114,25 @@ The infrastructure setup included resources required for:
 
 **Terraform Configuration**
 
-![Terraform Configuration](./screenshots/05-terraform-configuration.png)
+![Terraform Configuration](./screenshots/05-terraform-configuration.jpeg)
 
 Terraform Initialization
 ```bash
 terraform init
 ```
-![Terraform Init Success](./screenshots/06-terraform-init-success.png)
+![Terraform Init Success](./screenshots/06-terraform-init-success.jpeg)
 
 Terraform Plan
 ```bash
 terraform plan
 ```
-![Terraform Plan](./screenshots/07-terraform-plan.png)
+![Terraform Plan](./screenshots/07-terraform-plan.jpeg)
 
 Terraform Apply
 ```bash
 terraform apply
 ```
-![Terraform Apply Summary](./screenshots/08-terraform-apply-summary.png)
+![Terraform Apply Summary](./screenshots/08-terraform-apply-summary.jpeg)
 
 ### 4️⃣ AWS Infrastructure
 
@@ -141,10 +141,10 @@ AWS infrastructure was provisioned using Terraform.
 Separate EC2 instances were used for the Jenkins CI/CD server and the K3s Kubernetes server.
 
 **AWS EC2 Instances**
-![AWS EC2 Instances](./screenshots/09-aws-ec2-instances.png)
+![AWS EC2 Instances](./screenshots/09-aws-ec2-instances.jpeg)
 
 **Database Provisioning**
-![Terraform RDS Provisioning](./screenshots/10-terraform-rds-provisioning.png)
+![Terraform RDS Provisioning](./screenshots/10-terraform-rds-provisioning.jpeg)
 
 ---
 
@@ -167,7 +167,7 @@ The Jenkins pipeline performs the following tasks automatically:
 10. Displays the deployment status.
 
 **Jenkins Dashboard**
-![Jenkins Dashboard](./screenshots/11-jenkins-dashboard.png)
+![Jenkins Dashboard](./screenshots/11-jenkins-dashboard.jpeg)
 
 ---
 
@@ -180,10 +180,10 @@ The application was deployed on a K3s Kubernetes server.
 K3s was used as a lightweight Kubernetes distribution for deploying and managing the application.
 
 **K3s Server Setup**
-![K3s Server Setup](./screenshots/12-k3s-server-setup.png)
+![K3s Server Setup](./screenshots/12-k3s-server-setup.jpeg)
 
 **K3s Installation**
-![K3s Installation](./screenshots/13-k3s-installation.png)
+![K3s Installation](./screenshots/13-k3s-installation.jpeg)
 
 ### Kubernetes Application Components
 
@@ -196,22 +196,22 @@ The application deployment includes:
 - Namespace for application resources
 
 **Backend Deployment**
-![Kubernetes Backend Deployment](./screenshots/14-kubernetes-backend-deployment.png)
+![Kubernetes Backend Deployment](./screenshots/14-kubernetes-backend-deployment.jpeg)
 
 **Backend Service**
-![Kubernetes Backend Service](./screenshots/15-kubernetes-backend-service.png)
+![Kubernetes Backend Service](./screenshots/15-kubernetes-backend-service.jpeg)
 
 **Ingress Deployment**
-![Kubernetes Ingress Deployment](./screenshots/16-kubernetes-ingress-deployment.png)
+![Kubernetes Ingress Deployment](./screenshots/16-kubernetes-ingress-deployment.jpeg)
 
 ### Application Running on Kubernetes
 
 After deploying the Kubernetes resources, the PERN Todo application was successfully running on the K3s cluster.
 
-![Kubernetes Application Preview](./screenshots/17-kubernetes-application-preview.png)
+![Kubernetes Application Preview](./screenshots/17-kubernetes-application-preview.jpeg)
 
 **Kubernetes Pods Status**
-![Kubernetes Pods Status](./screenshots/18-kubernetes-pods-status.png)
+![Kubernetes Pods Status](./screenshots/18-kubernetes-pods-status.jpeg)
 
 Useful command:
 ```bash
@@ -233,13 +233,13 @@ This included:
 - Kubernetes ingress routing
 
 **AWS Elastic IP**
-![AWS Elastic IP](./screenshots/19-aws-elastic-ip.png)
+![AWS Elastic IP](./screenshots/19-aws-elastic-ip.jpeg)
 
 **Domain DNS Configuration**
-![Domain DNS Configuration](./screenshots/20-domain-dns-configuration.png)
+![Domain DNS Configuration](./screenshots/20-domain-dns-configuration.jpeg)
 
 **Application Through Domain**
-![Domain Application Preview](./screenshots/21-domain-application-preview.png)
+![Domain Application Preview](./screenshots/21-domain-application-preview.jpeg)
 
 ---
 
@@ -247,10 +247,10 @@ This included:
 
 HTTPS was configured for secure access to the deployed application through the Kubernetes ingress setup.
 
-![HTTPS Ingress Configuration](./screenshots/22-https-ingress-configuration.png)
+![HTTPS Ingress Configuration](./screenshots/22-https-ingress-configuration.jpeg)
 
 **Final Application Access**
-![Final Application Domain](./screenshots/23-final-application-domain.png)
+![Final Application Domain](./screenshots/23-final-application-domain.jpeg)
 
 ---
 
@@ -267,35 +267,35 @@ The repository contains the application along with deployment-related configurat
 - README Documentation
 
 **GitHub Repository**
-![GitHub Repository First Commit](./screenshots/24-github-repository-first-commit.png)
+![GitHub Repository First Commit](./screenshots/24-github-repository-first-commit.jpeg)
 
 GitHub Webhooks were configured so that a new push can automatically trigger the Jenkins pipeline.
 
 ```text
 GitHub Push
-      │
-      ▼
+      │
+      ▼
 GitHub Webhook
-      │
-      ▼
+      │
+      ▼
 Jenkins Pipeline
-      │
-      ├── Build Backend Image
-      ├── Build Frontend Image
-      ├── Push to Docker Hub
-      │
-      ▼
+      │
+      ├── Build Backend Image
+      ├── Build Frontend Image
+      ├── Push to Docker Hub
+      │
+      ▼
 SSH to K3s Server
-      │
-      ▼
+      │
+      ▼
 Update Kubernetes Deployments
-      │
-      ▼
+      │
+      ▼
 Application Updated
 ```
 
 **Successful Jenkins Pipeline**
-![Jenkins Successful Pipeline](./screenshots/25-jenkins-successful-pipeline.png)
+![Jenkins Successful Pipeline](./screenshots/25-jenkins-successful-pipeline.jpeg)
 
 ---
 
@@ -329,7 +329,7 @@ The Kubernetes monitoring stack includes:
 - kube-state-metrics
 
 **Prometheus Stack Installation**
-![Prometheus Stack Installation](./screenshots/26-prometheus-stack-installation.png)
+![Prometheus Stack Installation](./screenshots/26-prometheus-stack-installation.jpeg)
 
 The monitoring setup provides visibility into:
 - Kubernetes cluster health
@@ -342,14 +342,14 @@ The monitoring setup provides visibility into:
 - Application-related metrics
 
 **Grafana Kubernetes Cluster Monitoring**
-![Grafana Cluster Dashboard](./screenshots/27-grafana-cluster-dashboard.png)
+![Grafana Cluster Dashboard](./screenshots/27-grafana-cluster-dashboard.jpeg)
 
 Grafana was configured to visualize the collected monitoring data.
 
 The dashboard provides information about Kubernetes cluster resources and workloads.
 
 **Grafana PERN Application Monitoring**
-![Grafana PERN App Dashboard](./screenshots/28-grafana-pern-app-dashboard.png)
+![Grafana PERN App Dashboard](./screenshots/28-grafana-pern-app-dashboard.jpeg)
 
 Application and Kubernetes resources can also be monitored through Grafana dashboards.
 
@@ -360,36 +360,36 @@ Application and Kubernetes resources can also be monitored through Grafana dashb
 ```text
 pern-stack-todo/
 │
-├── client/                       # React Frontend
-│   ├── src/
-│   ├── public/
-│   ├── Dockerfile
-│   ├── package.json
-│   └── package-lock.json
+├── client/                       # React Frontend
+│   ├── src/
+│   ├── public/
+│   ├── Dockerfile
+│   ├── package.json
+│   └── package-lock.json
 │
-├── server/                       # Node.js / Express Backend
-│   ├── db.js
-│   ├── index.js
-│   ├── Dockerfile
-│   ├── package.json
-│   └── package-lock.json
+├── server/                       # Node.js / Express Backend
+│   ├── db.js
+│   ├── index.js
+│   ├── Dockerfile
+│   ├── package.json
+│   └── package-lock.json
 │
-├── terraform/                    # AWS Infrastructure as Code
-│   └── Terraform configuration files
+├── terraform/                    # AWS Infrastructure as Code
+│   └── Terraform configuration files
 │
-├── kubernetes/                   # Kubernetes configuration
-│   ├── Namespace
-│   ├── Backend Deployment
-│   ├── Backend Service
-│   ├── Frontend Deployment
-│   ├── Frontend Service
-│   └── Ingress configuration
+├── kubernetes/                   # Kubernetes configuration
+│   ├── Namespace
+│   ├── Backend Deployment
+│   ├── Backend Service
+│   ├── Frontend Deployment
+│   ├── Frontend Service
+│   └── Ingress configuration
 │
-├── screenshots/                  # Project screenshots
+├── screenshots/                  # Project screenshots
 │
-├── Dockerfile                    # Backend Docker configuration
-├── docker-compose.yml            # Local container orchestration
-├── Jenkinsfile                   # Jenkins CI/CD pipeline
+├── Dockerfile                    # Backend Docker configuration
+├── docker-compose.yml            # Local container orchestration
+├── Jenkinsfile                   # Jenkins CI/CD pipeline
 ├── package.json
 └── README.md
 ```
@@ -657,4 +657,4 @@ The following work was implemented as part of the DevOps and Cloud deployment pr
 - Domain and HTTPS configuration
 - Prometheus monitoring
 - Grafana dashboards
-- Debugging and resolving deployment and infrastructure issues
+- Debugging and resolving deployment and infrastructure issues, in above code only replace .png extensions with .jpeg that's  it only and give me the markdown file as it above
