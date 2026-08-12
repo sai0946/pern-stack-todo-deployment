@@ -657,4 +657,4 @@ The following work was implemented as part of the DevOps and Cloud deployment pr
 - Domain and HTTPS configuration
 - Prometheus monitoring
 - Grafana dashboards
-- Debugging and resolving deployment and infrastructure issues, in above code only replace .png extensions with .jpeg that's  it only and give me the markdown file as it above
+- Debugging and resolving deployment and infrastructure issues
